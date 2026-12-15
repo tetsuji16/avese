@@ -63,6 +63,8 @@ cargo build --release
 cargo test
 ```
 
+GitHub Actions builds and tests every pull request on Linux and Windows. When a GitHub release is published for a `vX.Y.Z` tag that matches the version in `Cargo.toml`, the Windows ZIP and `avese.exe` are built and attached to it automatically.
+
 The user guide lives in [site/](site/).
 
 Original samples are not part of this repository. See [README.ja.md](README.ja.md) for how to run the tests that compare against them, for extracting assets from a local copy of the original, and for the list of known differences.

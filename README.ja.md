@@ -4,9 +4,9 @@
 
 avese は、数値計算の結果などの 3 次元データを、分布図、ベクトル図、等高線図、俯瞰図にするソフトです。テキストファイルをウィンドウに落とすだけで図になります。
 
-**[使い方ガイド（動画つき）](http://o-server.main.jp/avese/ja/)** ・ **[ダウンロード](https://github.com/tetsuji16/avese/releases/latest)**
+**[使い方ガイド（動画つき）](https://o-server.main.jp/avese/ja/)** ・ **[ダウンロード](https://github.com/tetsuji16/avese/releases/latest)**
 
-[![avese の画面。ベクトルと等高線を重ねた分布図。画像を押すと使い方ガイドを開きます](site/media/quick.png)](http://o-server.main.jp/avese/ja/#start)
+[![avese の画面。ベクトルと等高線を重ねた分布図。画像を押すと使い方ガイドを開きます](site/media/quick.png)](https://o-server.main.jp/avese/ja/#start)
 
 | 分布図 | ベクトル | 等高線 |
 |:---:|:---:|:---:|
@@ -17,7 +17,7 @@ avese は、数値計算の結果などの 3 次元データを、分布図、�
 ## はじめる
 
 1. [最新のリリース](https://github.com/tetsuji16/avese/releases/latest)から Windows (x64) 用の ZIP をダウンロードして展開し、`avese.exe` を起動します。インストールは要りません。ほかの OS では[ソースからビルド](#ビルド)してください。
-2. データファイルをウィンドウにドラッグ＆ドロップします。試すデータは[サンプルデータ](http://o-server.main.jp/avese/samples/samples.zip)にあります。
+2. データファイルをウィンドウにドラッグ＆ドロップします。試すデータは[サンプルデータ](https://o-server.main.jp/avese/samples/samples.zip)にあります。
 3. ツールバーで表示を切り替えて「再描画」を押します。設定ダイアログでの変更は OK で反映されます。
 4. 「セーブ」で画像を保存します。複数のファイルをまとめてドロップすると「連続処理」が開き、BMP や AVI を作れます。
 
@@ -29,7 +29,7 @@ avese は、数値計算の結果などの 3 次元データを、分布図、�
 1  0  1.8  0.3  0.1
 ```
 
-列の割り当て、穴の書き方、ラベル、設定の埋め込みなどは[使い方ガイド](http://o-server.main.jp/avese/ja/#data)で説明しています。
+列の割り当て、穴の書き方、ラベル、設定の埋め込みなどは[使い方ガイド](https://o-server.main.jp/avese/ja/#data)で説明しています。
 
 ## 機能
 
@@ -65,6 +65,8 @@ cargo build --release
 cargo test
 ```
 
+PR ごとに GitHub Actions が Linux と Windows でビルドとテストをします。`Cargo.toml` の version と同じ `vX.Y.Z` タグで GitHub のリリースを公開すると、Windows 用の ZIP と `avese.exe` が自動で作られて添付されます。
+
 使い方ガイドは [site/](site/) にあります。
 
 ### 原作のサンプルを使う検証
@@ -87,6 +89,10 @@ python -I tools/export_forms.py
 ```
 
 ツールバーの一般操作には Phosphor Icons、グラフ操作には AI で生成した独自画像や描画した記号を使い、2D・3D は文字で表示します。アプリのロゴには生成した独自画像を使います。`assets/forms/` のフォーム JSON は、原作の DFM から取り出したラベルや座標などのレイアウトで、画像などのバイナリは含みません。
+
+## 作者のほかの公開物
+
+作者が無料で公開しているツールとオープンソースソフトは [御サーバー (o-server.main.jp)](https://o-server.main.jp/) にまとめています。[Markda](https://o-server.main.jp/markda/)（ソースを崩さない VS Code 用 Markdown エディタ）、[Omola](https://o-server.main.jp/omola/)（OpenModelica を使う Modelica の作業環境）、[simpylink](https://o-server.main.jp/simpylink/)（Python を生成するブロック線図シミュレーター）、[microProject](https://o-server.main.jp/micro-project/)（ガントチャートのプロジェクト計画ツール）などがあります。
 
 ## ライセンス
 
