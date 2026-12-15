@@ -1,4 +1,4 @@
-# Publishes the usage guide to http://o-server.main.jp/avese/ over FTPS.
+# Publishes the usage guide to https://o-server.main.jp/avese/ over FTPS.
 # Usage: powershell -File site\deploy.ps1 -OServer <path to the o-server repository>
 param(
     [Parameter(Mandatory = $true)][string]$OServer
