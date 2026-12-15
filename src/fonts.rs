@@ -18,6 +18,12 @@ const FALLBACKS: &[(&str, u32)] = &[
     ("C:\\Windows\\Fonts\\yugothic.ttf", 0),
     ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 0),
     ("/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc", 0),
+    // Proportional IPA Gothic first: its Latin glyphs are close to Meiryo's
+    // widths, while the fixed-pitch faces below make English labels run into
+    // the controls next to them.
+    ("/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf", 0),
+    ("/usr/share/fonts/truetype/ipafont-gothic/ipagp.ttf", 0),
+    ("/usr/share/fonts/ipa-pgothic/ipagp.ttf", 0),
     ("/usr/share/fonts/truetype/fonts-japanese-gothic.ttf", 0),
     ("/usr/share/fonts/ipa-gothic/ipag.ttf", 0),
     ("/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc", 0),
