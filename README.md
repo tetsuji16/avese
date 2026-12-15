@@ -4,9 +4,9 @@ English | [日本語](README.ja.md)
 
 avese turns 3D data from numerical simulations and measurements into distribution plots, vector plots, contour plots and bird's-eye views. Drop a text file onto the window and the plot appears.
 
-**[User guide with videos](http://o-server.main.jp/avese/)** ・ **[Download](https://github.com/tetsuji16/avese/releases/latest)**
+**[User guide with videos](https://o-server.main.jp/avese/)** ・ **[Download](https://github.com/tetsuji16/avese/releases/latest)**
 
-[![avese showing vectors over a distribution plot. Click to open the user guide](site/media/quick.png)](http://o-server.main.jp/avese/#start)
+[![avese showing vectors over a distribution plot. Click to open the user guide](site/media/quick.png)](https://o-server.main.jp/avese/#start)
 
 | Distribution | Vectors | Contours |
 |:---:|:---:|:---:|
@@ -17,7 +17,7 @@ avese turns 3D data from numerical simulations and measurements into distributio
 ## Get started
 
 1. Download the Windows (x64) ZIP from the [latest release](https://github.com/tetsuji16/avese/releases/latest), extract it and run `avese.exe`. Nothing needs to be installed. On other OSes, [build from source](#build).
-2. Drag and drop a data file onto the window. [Sample data](http://o-server.main.jp/avese/samples/samples.zip) is available to try.
+2. Drag and drop a data file onto the window. [Sample data](https://o-server.main.jp/avese/samples/samples.zip) is available to try.
 3. Switch the plot in the toolbar and press Redraw. Changes in the settings dialog take effect with OK.
 4. Save the image with Save. Drop several files together to open Batch Processing, which makes BMP files or an AVI.
 
@@ -29,7 +29,7 @@ Data is text, one data point per line. Separate values with spaces, tabs or comm
 1  0  1.8  0.3  0.1
 ```
 
-Column assignment, holes, labels and embedded settings are explained in the [user guide](http://o-server.main.jp/avese/#data).
+Column assignment, holes, labels and embedded settings are explained in the [user guide](https://o-server.main.jp/avese/#data).
 
 ## Features
 
@@ -66,6 +66,12 @@ cargo test
 The user guide lives in [site/](site/).
 
 Original samples are not part of this repository. See [README.ja.md](README.ja.md) for how to run the tests that compare against them, for extracting assets from a local copy of the original, and for the list of known differences.
+
+## More from the author / 作者のほかの公開物
+
+The author's other free tools and open-source software are collected at [御サーバー (o-server.main.jp)](https://o-server.main.jp/), including [Markda](https://o-server.main.jp/markda/) (a source-preserving Markdown editor for VS Code), [Omola](https://o-server.main.jp/omola/) (a Modelica workbench on OpenModelica), [simpylink](https://o-server.main.jp/simpylink/) (a block-diagram simulator that generates Python), and [microProject](https://o-server.main.jp/micro-project/) (a Gantt-chart project planner).
+
+作者が無料で公開しているツールとオープンソースソフトは [御サーバー](https://o-server.main.jp/) にまとめています。
 
 ## License
 
