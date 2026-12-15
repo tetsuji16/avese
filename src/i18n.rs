@@ -8,6 +8,12 @@ pub enum Language {
 
 impl Language {
     pub fn detect() -> Self {
+        // Unit tests are written against the original Japanese UI; English is
+        // covered by tests that pass the language explicitly. Without this,
+        // the result depended on the locale of the machine running the tests.
+        if cfg!(test) {
+            return Self::Japanese;
+        }
         static DETECTED: std::sync::OnceLock<Language> = std::sync::OnceLock::new();
         *DETECTED.get_or_init(|| {
             let locale = system_locale().unwrap_or_default().to_ascii_lowercase();
