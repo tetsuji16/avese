@@ -1,0 +1,49 @@
+name: Release
+
+# Builds the Windows (x64) package and attaches it to a published release.
+# Publish the release for an existing vX.Y.Z tag; this workflow uploads
+# avese-vX.Y.Z-windows-x64.zip and avese.exe to it.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build and upload to (for example v1.0.1)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check the tag matches Cargo.toml
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          if ("v$version" -ne $env:TAG) { throw "Tag $env:TAG does not match Cargo.toml version $version" }
+      - name: Test
+        run: cargo test --release --locked
+      - name: Build
+        run: cargo build --release --locked
+      - name: Package
+        shell: pwsh
+        run: |
+          $dir = "dist/avese"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Copy-Item target/release/avese.exe, LICENSE, README.md, README.ja.md $dir
+          Compress-Archive -Path "$dir/*" -DestinationPath "dist/avese-$env:TAG-windows-x64.zip"
+          Copy-Item target/release/avese.exe dist/avese.exe
+      - name: Upload to the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload $env:TAG "dist/avese-$env:TAG-windows-x64.zip" dist/avese.exe --clobber --repo ${{ github.repository }}
