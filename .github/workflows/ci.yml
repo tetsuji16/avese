@@ -16,10 +16,16 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Build
-        run: cargo build --release --locked
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo build --release --locked 2>&1 | tee build.log || { grep -E '^error' -A12 build.log | head -40 | sed 's/^/::error::/'; exit 1; }
       - name: Test
-        run: cargo test --release --locked
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test --release --locked 2>&1 | tee test.log || { grep -E 'panicked|FAILED|^error|overlap|left:|right:' -A3 test.log | head -40 | sed 's/^/::error::/'; exit 1; }
