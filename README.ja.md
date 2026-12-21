@@ -65,7 +65,7 @@ cargo build --release
 cargo test
 ```
 
-PR ごとに GitHub Actions が Linux と Windows でビルドとテストをします。`Cargo.toml` の version と同じ `vX.Y.Z` タグで GitHub のリリースを公開すると、Windows 用の ZIP と `avese.exe` が自動で作られて添付されます。
+PR ごとに GitHub Actions が Linux と Windows でビルドとテストをします。リリースするときは、`Cargo.toml` の version を上げ、リリースノートを `.github/release-notes/vX.Y.Z.md` に書いて main にマージします。`vX.Y.Z` のタグがまだなければ、GitHub Actions が Windows でテストとビルドをして、タグと、Windows 用の ZIP と `avese.exe` を付けたリリースを作ります。
 
 使い方ガイドは [site/](site/) にあります。
 
