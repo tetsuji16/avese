@@ -1,49 +1,91 @@
 name: Release
 
-# Builds the Windows (x64) package and attaches it to a published release.
-# Publish the release for an existing vX.Y.Z tag; this workflow uploads
-# avese-vX.Y.Z-windows-x64.zip and avese.exe to it.
+# Publishes a release when main carries a version that has no tag yet.
+# On a push to main, if Cargo.toml says X.Y.Z and the tag vX.Y.Z does not
+# exist, this workflow tests and builds avese on Windows, then creates the
+# tag and the GitHub release with avese-vX.Y.Z-windows-x64.zip and
+# avese.exe. Release notes come from .github/release-notes/vX.Y.Z.md when
+# that file exists. To release, bump the version in Cargo.toml (and add the
+# notes file) and merge to main.
+#
+# For a release published by hand, the same build is attached to it.
 on:
+  push:
+    branches: [main]
   release:
     types: [published]
   workflow_dispatch:
-    inputs:
-      tag:
-        description: Release tag to build and upload to (for example v1.0.1)
-        required: true
 
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   windows:
     runs-on: windows-latest
-    env:
-      TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ env.TAG }}
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Check the tag matches Cargo.toml
+          ref: ${{ github.event.release.tag_name || github.sha }}
+      - name: Decide what to release
+        id: plan
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
-          if ("v$version" -ne $env:TAG) { throw "Tag $env:TAG does not match Cargo.toml version $version" }
+          $tag = "v$version"
+          if ("${{ github.event_name }}" -eq "release") {
+            if ("${{ github.event.release.tag_name }}" -ne $tag) { throw "Tag ${{ github.event.release.tag_name }} does not match Cargo.toml version $version" }
+            "mode=upload" >> $env:GITHUB_OUTPUT
+          } else {
+            gh api "repos/${{ github.repository }}/git/ref/tags/$tag" 2>$null | Out-Null
+            if ($LASTEXITCODE -eq 0) {
+              Write-Host "$tag already exists; nothing to release."
+              "mode=none" >> $env:GITHUB_OUTPUT
+            } else {
+              "mode=create" >> $env:GITHUB_OUTPUT
+            }
+            $global:LASTEXITCODE = 0
+          }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.plan.outputs.mode != 'none'
       - name: Test
+        if: steps.plan.outputs.mode != 'none'
         run: cargo test --release --locked
       - name: Build
+        if: steps.plan.outputs.mode != 'none'
         run: cargo build --release --locked
       - name: Package
+        if: steps.plan.outputs.mode != 'none'
         shell: pwsh
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
         run: |
           $dir = "dist/avese"
           New-Item -ItemType Directory -Force $dir | Out-Null
           Copy-Item target/release/avese.exe, LICENSE, README.md, README.ja.md $dir
           Compress-Archive -Path "$dir/*" -DestinationPath "dist/avese-$env:TAG-windows-x64.zip"
           Copy-Item target/release/avese.exe dist/avese.exe
-      - name: Upload to the release
+      - name: Create the tag and release
+        if: steps.plan.outputs.mode == 'create'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          $notes = ".github/release-notes/$env:TAG.md"
+          $ghArgs = @($env:TAG, "dist/avese-$env:TAG-windows-x64.zip", "dist/avese.exe", "--target", "${{ github.sha }}", "--title", "avese $env:TAG", "--repo", "${{ github.repository }}")
+          if (Test-Path $notes) { $ghArgs += @("--notes-file", $notes) } else { $ghArgs += "--generate-notes" }
+          gh release create @ghArgs
+      - name: Upload to the published release
+        if: steps.plan.outputs.mode == 'upload'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
         run: gh release upload $env:TAG "dist/avese-$env:TAG-windows-x64.zip" dist/avese.exe --clobber --repo ${{ github.repository }}
